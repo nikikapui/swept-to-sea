@@ -14,12 +14,7 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: ${{ secrets.AWS_REGION }}
+    
       
       - name: Package Lambda function
         run: |
@@ -33,6 +28,6 @@ jobs:
           aws lambda update-function-code \
             --function-name swept-to-sea-beacon-relay \
             --zip-file fileb://function.zip \
-            --region ${{ secrets.AWS_REGION }}
+            --region eu-central-1
           
           echo "Deployment complete!"
